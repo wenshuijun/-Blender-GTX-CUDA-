@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.blend
+*.blend1
+*.blend2
+GTX_CUDA_Guard_Installer.exe

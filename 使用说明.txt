@@ -1,0 +1,28 @@
+GTX CUDA Guard v1.1.0 — 快速上手
+================================
+
+适用：Blender 5.2 / Cycles / GPU CUDA（已在 GTX 1080 8GB、NVIDIA 582.78、Windows 实测）
+作用：规避 Collection 粒子系统导致的 "Illegal address" CUDA 崩溃，保留 312 采样质量。
+
+一、安装
+1. 先保存 .blend，并完全关闭 Blender。
+2. 双击 GTX_CUDA_Guard_一键安装.exe。
+   它会自动检测已安装的最新版 Blender（本包发布时测试过识别 5.2.0 LTS）。
+3. 确认显示的 blender.exe 正确，点“一键安装 GTX CUDA Guard”。
+4. 看到“安装成功”后，重新打开 Blender。
+
+二、使用（恢复 312 采样）
+1. 渲染属性 → 拉到最下面 → 展开 “GTX CUDA Guard”。
+2. 点 “Apply particle compatibility fix (keep full samples)”。
+   它会把 Collection 粒子系统的 “Pick Random” 打开；如果之前点过 64 采样安全预设，
+   会自动恢复你原来的 312 采样 + 自适应设置。
+3. 按 F12。实测 312 采样 / 1920×1080 / OIDN 2/2 通过，约 4.4 分钟/张。
+4. 撤销：点 “Undo particle compatibility fix”。
+   旧 fallback：点 “Apply GTX safe sampling preset”（64 采样 + 关自适应）。
+
+三、注意
+- 如果显示 "Illegal address in cuStreamCreate(... queue.cpp:21)"：这是上次崩溃后
+  CUDA 上下文已损坏（sticky error）。请完全关闭并重启 Blender，再继续。
+- 请先另存一个 .blend 副本。插件改动只在内存里，不会自动保存文件。
+- 实测仅覆盖这种场景/这张卡/5.2.0；动画序列和别的场景未验证。
+- 更详细说明见 README.md 与 TECHNICAL_NOTES.md。
