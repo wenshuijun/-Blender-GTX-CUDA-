@@ -1,7 +1,10 @@
 # GTX CUDA Guard for Blender Cycles
 
-> 在 Blender 5.2 + GTX 10 系显卡上，规避 Cycles CUDA `Illegal address` 崩溃的**粒子实例兼容修正**。<br>
-> 不降采样、不换渲染器、不改 CPU：找到触发条件后，**312 采样**重新跑通。
+**Blender 5.2 崩溃？GTX 1080 渲染报 CUDA 错误？粒子一渲染就闪退？** 如果你在搜 **“Blender 5.2 崩溃”“GTX 1080 CUDA 报错”“GTX 10 系老显卡渲染闪退”“粒子渲染闪退”“Illegal address 解决方法”**，很可能就是这里说的兼容问题。下面是我们在 GTX 1080 + Blender 5.2.0 LTS 上实测通过的**粒子实例兼容修正**：不降采样、不换渲染器，**312 采样**重新跑通。
+
+> 报错原文 / 同义词：`Illegal address in CUDA queue copy_from_device` · `CUDA error 700: an illegal memory access was encountered` · `Illegal address in cuStreamCreate(...)` · Windows 事件 `Graphics SM Warp Exception ... Out Of Range Address` · Cycles CUDA 地址错误 · 渲染中途闪退 · GTX 10xx / Pascal 老显卡。<br>
+> 适用范围：**Blender 5.2 LTS · Cycles · CUDA · GTX 10 系 / Pascal**。仅 GTX 1080 8GB / 驱动 582.78 / Windows 实测；GTX 1060、GTX 1070、GTX 1080 Ti 等同样报错的 GTX 系列显卡可以先试这个 workaround，但不保证。<br>
+> English search terms: *Blender 5.2 crash · GTX 1080 CUDA error · CUDA illegal address · cycles particle render crash · CUDA error 700 workaround*.
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 
